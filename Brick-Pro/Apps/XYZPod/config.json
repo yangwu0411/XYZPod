@@ -1,0 +1,6 @@
+{
+    "label": "小宇宙",
+    "icon": "icon.png",
+    "launch": "launch.sh",
+    "description": "公开播客 · 左右换节目，上下选集，START 打开或播放，L1 / R1 快退快进"
+}

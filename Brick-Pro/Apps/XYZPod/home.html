@@ -1,0 +1,43 @@
+<!doctype html><meta charset=utf-8><title>小宇宙</title>
+<style>body{margin:4vh 5vw;background:#f3f6fb;color:#123357;font: bold 3.8vh sans-serif}header{font-size:5vh;margin-bottom:3vh}main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6vh}div{background:white;border-radius:2vh;line-height:10vh;padding:0 2vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}b{color:#4394ed;font-size:3vh}.on,.on b{background:#176bc7;color:white}footer{position:fixed;bottom:4vh;font-size:3.3vh}</style>
+<header></header><main></main><footer></footer><audio></audio>
+<script>
+const [channels,count,errors]=__DATA__,audio=document.querySelector('audio'),main=document.querySelector('main');
+let index=Number(sessionStorage.pos)||0,rows=channels,channel=0,request=0,playing=-1;
+function render(msg){
+const home=rows===channels;
+document.querySelector('header').textContent=(home?'小宇宙　已导入 '+count+'　共 '+channels.length+' 个频道'+(errors?'　跳过 '+errors:''):channels[channel][0])+'　'+(index+1)+'/'+rows.length;
+main.replaceChildren();
+for(let j=index-index%12;j<Math.min(rows.length,index-index%12+12);j++){
+let d=document.createElement('div'),b=document.createElement('b');
+b.textContent=(home&&j<count?'订阅 ':j===playing?'▶ ':String(j+1)+'  ');
+d.append(b,rows[j][0]);if(index===j)d.className='on';main.append(d)}
+document.querySelector('footer').textContent=msg||(home?'方向键 选台　 START 打开　 L1 / R1 翻页':'方向键 选集　 START 播放 / 暂停　 L1 返回　 R1 快进');
+console.info('[xyz-list]',rows[index][0],index+1,rows.length)
+}
+async function openChannel(){
+channel=index;sessionStorage.pos=index;
+if(rows[index][1]){location.assign('https://www.xiaoyuzhoufm.com/podcast/'+rows[index][1]);return}
+const id=++request;render('正在读取公开 RSS…');
+try{
+const res=await fetch('feed/'+index);if(!res.ok)throw Error();
+const xml=new DOMParser().parseFromString(await res.text(),'application/xml');
+const episodes=Array.from(xml.querySelectorAll('item,entry'),el=>[el.querySelector('title')?.textContent||'单集',el.querySelector('enclosure')?.getAttribute('url')||el.querySelector('link[rel=enclosure]')?.getAttribute('href')]).filter(e=>/^https:\/\//i.test(e[1]));
+if(!episodes.length)throw Error();if(id!==request)return;
+rows=episodes;index=0;render()
+}catch(e){if(id===request)render('此订阅暂时无法读取，请选择其他频道')}
+}
+audio.onerror=()=>render('音频无法播放');
+let prior="",stamp=-1000;onkeydown=e=>{
+if(!['Enter','PageUp','PageDown','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;
+e.preventDefault();e.stopImmediatePropagation();if(prior===e.key&&performance.now()-stamp<220)return;prior=e.key;stamp=performance.now();if(e.repeat&&e.key==='Enter')return;
+request++;
+if(e.key==='Enter'){
+if(rows===channels)return openChannel();
+if(playing!==index){audio.src=rows[index][1];playing=index;render();audio.play()}
+else if(audio.paused)audio.play();else audio.pause();return}
+if(rows!==channels&&e.key==='PageUp'){audio.pause();playing=-1;rows=channels;index=channel;render();return}
+if(rows!==channels&&e.key==='PageDown'){if(playing>=0)audio.currentTime+=15;return}
+index=Math.max(0,Math.min(rows.length-1,index+({ArrowUp:-2,ArrowDown:2,ArrowLeft:-1,ArrowRight:1,PageUp:-12,PageDown:12})[e.key]));render()
+};onpageshow=()=>render();render()
+</script>
