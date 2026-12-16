@@ -2,9 +2,11 @@
 # TrimUI app launcher for the WPE browser.
 
 pod="$(dirname "$(readlink -f "$0")")"
-progdir=/mnt/SDCARD/Apps/WPESmart
+progdir=/mnt/SDCARD/Apps/XYPSmart
 if [ -n "${XYZ_CHECK:-}" ]; then export WPE_TSP_CONSOLE=1; fi
 export WPE_TSP_AD_BLOCK=0
+export WPE_TSP_HW_VIDEO_DECODE=0
+export WPE_TSP_PLAY_YOUTUBE_IN_MPV=0
 set -- "file://$pod/channels.html"
 cd "$pod" || exit 1
 ticket=$(mktemp /tmp/xyzpod.XXXXXX) || exit 1
@@ -18,7 +20,7 @@ while [ ! -s "$ticket" ] && kill -0 "$helper" 2>/dev/null && [ "$i" -lt 50 ]; do
 done
 if read -r home < "$ticket"; then set -- "$home"; fi
 cd "$progdir" || exit 1
-if [ "${progdir##*/}" = WPESmart ]; then
+if [ "${progdir##*/}" = XYPSmart ]; then
     export WPE_TSP_DEVICE=smartpros
     export WPE_TSP_MALI_DMA_HEAP=${WPE_TSP_MALI_DMA_HEAP:-1}
     export WEBKIT_EXEC_PATH="$progdir/libexec/wpe-webkit-2.0"

@@ -2,9 +2,11 @@
 # TrimUI app launcher for the WPE browser.
 
 pod="$(dirname "$(readlink -f "$0")")"
-progdir=/mnt/SDCARD/Apps/WPE
+progdir=/mnt/SDCARD/Apps/XYP
 if [ -n "${XYZ_CHECK:-}" ]; then export WPE_TSP_CONSOLE=1; fi
 export WPE_TSP_AD_BLOCK=0
+export WPE_TSP_HW_VIDEO_DECODE=0
+export WPE_TSP_PLAY_YOUTUBE_IN_MPV=0
 set -- "file://$pod/channels.html"
 cd "$pod" || exit 1
 if command -v python3 >/dev/null 2>&1; then

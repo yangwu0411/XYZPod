@@ -53,7 +53,7 @@ def fetch(url):
     host=public(url)
     ip=socket.gethostbyname(host)
     if not ipaddress.ip_address(ip).is_global:raise ValueError()
-    p=subprocess.Popen(['curl','-q','--cacert','/mnt/SDCARD/Apps/WPESmart/mpv/ca-certificates.crt','-A','XYZPod/1.0 (RSS Reader)','-fsS','--max-time','14','--noproxy','*','--proto','=https','--resolve',host+':443:'+ip,'--',url],stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
+    p=subprocess.Popen(['curl','-q','--cacert','/mnt/SDCARD/Apps/XYPSmart/mpv/ca-certificates.crt','-A','XYZPod/1.0 (RSS Reader)','-fsS','--max-time','14','--noproxy','*','--proto','=https','--resolve',host+':443:'+ip,'--',url],stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
     try:
         data=p.stdout.read(6000001)
         if len(data)>6000000 or p.wait()!=0:raise ValueError()

@@ -2,25 +2,24 @@
 
 用掌机实体键选台、选集、听公开播客。预置 102 个频道，支持 TrimUI Brick Pro 和 Smart Pro S。项目由 [yangwu0411](https://github.com/yangwu0411) 维护，非小宇宙官方客户端，与平台无隶属关系。
 
-## 选你的机型
+## 下载 · v1.0.1 整合版
 
-**已有表中对应浏览器，只下载第二列。首次安装请同时下载第二、三列。** 插件约 41 KB，音频在线播放。请在 [Releases](https://github.com/yangwu0411/XYZPod/releases/tag/v1.0.0) 选择带机型的 ZIP，GitHub 自动生成的 Source code 用于查看项目文件。
+**每台掌机只下载一个 ZIP。** 已包含运行库，不用另外安装浏览器，也不用运行脚本。播放节目需要联网。
 
-| 掌机 | 小宇宙 v1.0.0 | 配套浏览器 | 卡上运行目录 |
-|---|---|---|---|
-| Brick Pro | [下载 Brick Pro 插件](https://github.com/yangwu0411/XYZPod/releases/download/v1.0.0/XYZPod-Brick-Pro-v1.0.0.zip) | [WPE 0.3.2](https://github.com/matweew/wpe-tsp/releases/tag/v0.3.2) | Apps/WPE |
-| Smart Pro S | [下载 Smart Pro S 插件](https://github.com/yangwu0411/XYZPod/releases/download/v1.0.0/XYZPod-Smart-Pro-S-v1.0.0.zip) | [WPE Trimui 2.54.4 preview.1](https://github.com/yangwu0411/WPE-Browser-for-Trimui-smart-pro-s/releases/tag/v2.54.4-preview.1) | Apps/WPESmart |
+| 掌机 | 下载完整包 | 解压后复制这两个文件夹 |
+|---|---|---|
+| TrimUI Brick Pro | [下载 Brick Pro 整合版](https://github.com/yangwu0411/XYZPod/releases/download/v1.0.1/XYZPod-Brick-Pro-v1.0.1.zip) | XYZPod 和 XYP |
+| TrimUI Smart Pro S | [下载 Smart Pro S 整合版](https://github.com/yangwu0411/XYZPod/releases/download/v1.0.1/XYZPod-Smart-Pro-S-v1.0.1.zip) | XYZPod 和 XYPSmart |
 
-两个版本共用 XYZPod 目录，同一张卡只装一个版本。普通 Brick、Smart Pro 和其他系统尚未验证。
+仅适配对应机型的原厂系统。普通 Brick、Smart Pro 和其他系统尚未验证。GitHub 自动生成的 Source code 不含完整运行库。
 
-## 安装
+## 安装和更新
 
-1. 用电脑解压。更新前把原来的 Apps/XYZPod 备份到电脑，特别是 Import 文件夹。
-2. 首次安装浏览器时，把解压出的 WPE 或 WPESmart 文件夹放进卡根目录的 Apps。已有对应版本就保留原目录，不要覆盖或改名。
-3. 打开插件包中的 Apps，把 XYZPod 整个文件夹放进卡上的 Apps。更新时从备份恢复自己的 Import 文件。确认路径为 `Apps/XYZPod/launch.sh`，避免多套一层 Apps。
-4. 安全弹出存储卡，回到掌机，连接 Wi-Fi，刷新应用列表或重启。在「应用」中打开「小宇宙」。原浏览器入口保持独立。
+1. 在电脑上解压对应的 ZIP。存储卡建议预留至少 600 MB 空间。更新旧版时先将卡上 Apps/XYZPod 备份到电脑，保留 Import 中的订阅。
+2. 打开压缩包里的 Apps，把上表中两个文件夹一起复制到卡根目录的 Apps 中。不要改名。确认卡上有 Apps/XYZPod/launch.sh 和 XYP 或 XYPSmart 目录里的 bin/wpe-tsp。
+3. 如有旧订阅，把备份中的 .opml 放回 Apps/XYZPod/Import。安全弹出存储卡，回到掌机，联网后刷新应用列表或重启，打开「小宇宙」。
 
-**可选 · 本地生成合包**　如果想只显示小宇宙入口，将同一行的两个原始 ZIP 和 Release 中的 assemble.py 放进电脑同一目录，不要改文件名。在该目录用 Python 3 运行 `python3 assemble.py brick` 或 `python3 assemble.py smart`。工具离线校验两个下载文件，在新目录中生成 Apps。仅适合首次安装，已有浏览器请按上面的步骤操作。工具不会写掌机或覆盖已有输出目录。
+已有 WPE 或 WPESmart 浏览器也请复制整合包的两个文件夹。小宇宙使用独立运行库，不改已有浏览器，也不会新增浏览器入口。两版共用 XYZPod 目录，同一张卡请只装一个版本。
 
 ## 实体按键
 
@@ -42,12 +41,12 @@
 
 ## 排查与卸载
 
-- 点开即退时，先确认机型和表中的目录名，检查浏览器目录里是否有 bin/wpe-tsp，以及卡能否写入。不要混用两版启动脚本。
+- 点开即退时，先确认机型和表中的目录名，检查对应的 XYP 或 XYPSmart 目录里是否有 bin/wpe-tsp，以及卡能否写入。不要混用两版启动脚本。
 - 列表出现但单集打不开时，检查网络和系统日期，换一个公开频道比对。网页结构变化可能影响选集和按键。反馈时提供机型、固件、复现步骤及已脱敏的 audio.log 或 import.log 片段。
-- 卸载前备份 Import，再移走 Apps/XYZPod。保留其他应用可能使用的浏览器目录。
+- 卸载前备份 Import，再移走 Apps/XYZPod 及本机型的 XYP 或 XYPSmart。保留其他应用可能使用的浏览器目录。
 
 ## 验证与致谢
 
-公开包验证覆盖脚本语法、空订阅频道生成、ZIP 校验与本地合包。未对清理后的两份发布包做全新装卡长时间播放测试。controls.so 为预编译的按键适配组件，仓库未包含其构建源码。
+已检查 ZIP 完整性、机型路径、脚本语法和空订阅频道生成。未对整合版做全新装卡长时间播放测试。controls.so 为预编译的按键适配组件，仓库未包含其构建源码。
 
-感谢 [Stanislav Matveyev 的 WPE Browser](https://github.com/matweew/wpe-tsp) 和 [Smart Pro S 适配项目](https://github.com/yangwu0411/WPE-Browser-for-Trimui-smart-pro-s)。启动脚本沿用 WPE 项目代码，许可见 [WPE-LICENSE.txt](WPE-LICENSE.txt)。浏览器与其第三方依赖由对应项目分发。播客内容、名称、商标与图标权益归各自权利人所有。
+感谢 [Stanislav Matveyev 的 WPE Browser](https://github.com/matweew/wpe-tsp) 和 [Smart Pro S 适配项目](https://github.com/yangwu0411/WPE-Browser-for-Trimui-smart-pro-s)。启动脚本沿用 WPE 项目代码，许可见 [WPE-LICENSE.txt](WPE-LICENSE.txt)。随包组件的来源、许可和路径修改见 [SOURCES.md](SOURCES.md)。播客内容、名称、商标与图标权益归各自权利人所有。
