@@ -2,16 +2,16 @@
 
 用掌机实体键选台、选集、听公开播客。预置 102 个频道，支持 TrimUI Brick Pro 和 Smart Pro S。项目由 [yangwu0411](https://github.com/yangwu0411) 维护，非小宇宙官方客户端，与平台无隶属关系。
 
-## 下载 · v1.0.1 整合版
+## 下载 · v1.0.2 整合版
 
 **每台掌机只下载一个 ZIP。** 已包含运行库，不用另外安装浏览器，也不用运行脚本。播放节目需要联网。
 
 | 掌机 | 下载完整包 | 解压后复制这两个文件夹 |
 |---|---|---|
-| TrimUI Brick Pro | [下载 Brick Pro 整合版](https://github.com/yangwu0411/XYZPod/releases/download/v1.0.1/XYZPod-Brick-Pro-v1.0.1.zip) | XYZPod 和 XYP |
-| TrimUI Smart Pro S | [下载 Smart Pro S 整合版](https://github.com/yangwu0411/XYZPod/releases/download/v1.0.1/XYZPod-Smart-Pro-S-v1.0.1.zip) | XYZPod 和 XYPSmart |
+| TrimUI Brick Pro | [下载 Brick Pro 整合版](https://github.com/yangwu0411/XYZPod/releases/download/v1.0.2/XYZPod-Brick-Pro-v1.0.2.zip) | XYZPod 和 XYP |
+| TrimUI Smart Pro S | [下载 Smart Pro S 整合版](https://github.com/yangwu0411/XYZPod/releases/download/v1.0.2/XYZPod-Smart-Pro-S-v1.0.2.zip) | XYZPod 和 XYPSmart |
 
-仅适配对应机型的原厂系统。普通 Brick、Smart Pro 和其他系统尚未验证。GitHub 自动生成的 Source code 不含完整运行库。
+保留各机型独立 WPE 运行库及原有性能优化。仅适配对应机型的原厂系统。普通 Brick、Smart Pro 和其他系统尚未验证。GitHub 自动生成的 Source code 不含完整运行库。
 
 ## 安装和更新
 
@@ -34,9 +34,8 @@
 
 ## 导入与隐私
 
-- Smart Pro S 的适配系统带有 Python 3。把可信的公开订阅文件（.opml）放入 `Apps/XYZPod/Import/`，完全退出后重开。成功识别的订阅排在前面，重复频道合并。单文件上限 4 MiB。
-- Brick Pro 缺少 Python 3 时使用预生成的 102 个频道，无法动态导入或读取纯 RSS。无需为了基础播放修改系统。
-- 有 Python 3 时，列表服务仅监听本机。部分纯 RSS 需要 curl、可直接访问的 HTTPS 订阅及音频地址，重定向、受限源或特殊编码可能无法播放。
+- 两款机型均支持原生 OPML 导入，无需 Python 3。将可信的公开订阅文件（.opml）放入 `Apps/XYZPod/Import/`，完全退出后重开。
+- 纯 RSS 订阅兼容性仍待进一步验证。
 - 无需登录，不提供账号同步、会员节目解锁或离线下载。访问节目会连接小宇宙或节目方服务器。请勿导入含私人令牌的订阅，也不要公开分享使用后的 Import、controls.js 和日志。
 
 ## 排查与卸载
@@ -47,6 +46,6 @@
 
 ## 验证与致谢
 
-已检查 ZIP 完整性、机型路径、脚本语法和空订阅频道生成。未对整合版做全新装卡长时间播放测试。controls.so 为预编译的按键适配组件，仓库未包含其构建源码。
+两款机型均已通过实机启动、OPML 导入及息屏播放测试。Brick Pro 曾出现息屏约 15 分钟后停止播放，复测通过，原因尚未确认。长期播放稳定性仍待进一步验证。controls.so 为预编译的按键适配组件，仓库未包含其构建源码。
 
 感谢 [Stanislav Matveyev 的 WPE Browser](https://github.com/matweew/wpe-tsp) 和 [Smart Pro S 适配项目](https://github.com/yangwu0411/WPE-Browser-for-Trimui-smart-pro-s)。启动脚本沿用 WPE 项目代码，许可见 [WPE-LICENSE.txt](WPE-LICENSE.txt)。随包组件的来源、许可和路径修改见 [SOURCES.md](SOURCES.md)。播客内容、名称、商标与图标权益归各自权利人所有。
